@@ -14,9 +14,9 @@ const professionOptions = [
 ];
 
 const takeaways = [
-  "What marketplace leadership actually looks like day to day",
-  "Leading with integrity when the pressure is on",
-  "Practical tools for influencing culture where you work",
+  "What excellence in the marketplace actually looks like",
+  "Building a reputation for quality and integrity",
+  "Practical habits for growing in skill and diligence",
   "Live Q&A with the convener and fellow members",
 ];
 
@@ -99,10 +99,10 @@ export default function WebinarPage() {
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-[0.88] tracking-tight uppercase mb-6">
             MARKETPLACE<br />
-            <span className="text-gold italic">LEADERSHIP II</span>
+            <span className="text-gold italic">EXCELLENCE</span>
           </h1>
           <p className="text-gray-400 text-base leading-relaxed mb-8 max-w-sm">
-            Live on Google Meet. A conversation about leading with conviction in the spaces where you already have influence.
+            Live on Google Meet. A conversation about doing your work so well that it points people to God.
           </p>
 
           {/* Speaker */}

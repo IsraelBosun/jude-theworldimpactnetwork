@@ -20,17 +20,17 @@ export const devotionData = {
 };
 
 export const webinarData = {
-  title: "September Webinar",
-  theme: "Marketplace Leadership II",
+  title: "October Webinar",
+  theme: "Marketplace Excellence",
   venue: "Google Meet",
   // Each webinar gets its own registrations table. See supabase/.
-  table: "september_webinar_registrations",
-  meetUrl: "https://meet.google.com/yje-fzyo-idq",
-  dateLabel: "Saturday, 26th September 2026",
+  table: "october_webinar_registrations",
+  meetUrl: "https://meet.google.com/ust-rgyz-qvg",
+  dateLabel: "Saturday, 31st October 2026",
   timeLabel: "11:00 AM",
   // West Africa Time (UTC+1). Used to build calendar links.
-  startUtc: "2026-09-26T10:00:00Z",
-  endUtc: "2026-09-26T11:00:00Z",
+  startUtc: "2026-10-31T10:00:00Z",
+  endUtc: "2026-10-31T11:00:00Z",
   speaker: {
     name: "Jude Oni",
     role: "Founder, The Marketplace Ministers' Forum (TMMF)",
