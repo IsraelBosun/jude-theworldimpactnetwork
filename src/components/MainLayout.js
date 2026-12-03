@@ -5,6 +5,7 @@ import Footer from "./Footer";
 
 export default function MainLayout({ children }) {
   const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return children;
   return (
     <>
       <Navbar />
