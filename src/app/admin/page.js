@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 function Shell({ children }) {
-  return <main className="min-h-screen bg-gray-100 px-4 sm:px-8 py-10">{children}</main>;
+  return <main className="min-h-screen bg-gray-100 px-4 sm:px-8 py-6 md:py-10">{children}</main>;
 }
 
 export default async function AdminPage({ searchParams }) {
@@ -50,38 +50,42 @@ export default async function AdminPage({ searchParams }) {
   return (
     <Shell>
       <div className="max-w-7xl mx-auto">
-        <header className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-[#173574]">TMMF Admin</h1>
-            <p className="text-gray-500 text-sm">Everything people have submitted through the site.</p>
+        <header className="flex items-start justify-between gap-4 mb-6 md:mb-8">
+          <div className="min-w-0">
+            <h1 className="text-2xl md:text-3xl font-bold text-[#173574]">TMMF Admin</h1>
+            <p className="text-gray-500 text-xs md:text-sm">Everything people have submitted through the site.</p>
           </div>
-          <form action={logout}>
-            <button className="text-sm text-gray-600 hover:text-[#173574] underline">Sign out</button>
+          <form action={logout} className="shrink-0">
+            <button className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 hover:border-[#173574] hover:text-[#173574] active:scale-95 transition">
+              Sign out
+            </button>
           </form>
         </header>
 
-        <nav className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+        <nav className="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-3 mb-6 md:mb-8">
           {ADMIN_TABLES.map((t, i) => {
             const isActive = t.name === active.name;
             return (
               <Link
                 key={t.name}
                 href={`/admin?table=${t.name}`}
-                className={`rounded-2xl p-4 border transition ${
+                scroll={false}
+                className={`rounded-2xl p-3.5 md:p-4 border transition active:scale-[0.97] ${
                   isActive
-                    ? "bg-[#173574] text-white border-[#173574]"
+                    ? "bg-[#173574] text-white border-[#173574] shadow-lg shadow-[#173574]/20"
                     : "bg-white text-[#173574] border-gray-200 hover:border-[#D4AF37]"
                 }`}
               >
-                <div className="text-xs uppercase tracking-wide opacity-75">{t.label}</div>
-                <div className="text-2xl font-bold mt-1">{counts[i] ?? "n/a"}</div>
+                <div className="text-[11px] md:text-xs uppercase tracking-wide opacity-75 leading-tight">{t.label}</div>
+                <div className={`text-2xl md:text-3xl font-bold mt-1 ${isActive ? "text-[#D4AF37]" : ""}`}>{counts[i] ?? "n/a"}</div>
               </Link>
             );
           })}
         </nav>
 
-        <h2 className="text-lg font-semibold text-[#173574] mb-3">
-          {active.label} <span className="text-gray-400 font-normal text-sm">({active.name})</span>
+        <h2 className="text-lg font-semibold text-[#173574] mb-1 md:mb-3">
+          {active.label}{" "}
+          <span className="hidden md:inline text-gray-400 font-normal text-sm">({active.name})</span>
         </h2>
 
         {rowsResult.error ? (
