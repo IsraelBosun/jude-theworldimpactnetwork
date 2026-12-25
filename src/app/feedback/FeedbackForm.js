@@ -25,7 +25,6 @@ const empty = {
   next_year_topics: "",
   name: "",
   contact: "",
-  share_permission: feedbackData.shareOptions[0],
 };
 
 // Returns what is missing on a step, or an empty string when it is complete.
@@ -88,6 +87,9 @@ export default function FeedbackForm() {
         return [key, value];
       })
     );
+
+    // The form no longer asks this, but the column is required in the table.
+    row.share_permission = "Not asked";
 
     try {
       if (!supabase) throw new Error("Supabase is not configured");
@@ -172,7 +174,6 @@ export default function FeedbackForm() {
                     <>
                       <TextInput label="Your name" autoComplete="name" maxLength={120} value={form.name} onChange={(v) => set("name", v)} />
                       <TextInput label="Email or WhatsApp number" hint="Only if you are happy for us to follow up." maxLength={200} value={form.contact} onChange={(v) => set("contact", v)} />
-                      <Choices single legend="May we share your words with others?" options={feedbackData.shareOptions} value={[form.share_permission]} onChange={([v]) => set("share_permission", v)} />
                     </>
                   )}
                 </div>
@@ -261,16 +262,15 @@ function Rating({ value, onChange }) {
   );
 }
 
-function Choices({ legend, options, value, onChange, single }) {
+function Choices({ legend, options, value, onChange }) {
   const toggle = (option) => {
-    if (single) return onChange([option]);
     onChange(value.includes(option) ? value.filter((v) => v !== option) : [...value, option]);
   };
   return (
     <fieldset>
       <legend className="mb-3 font-bold text-dark">
         {legend}
-        {!single && <span className="font-normal text-gray-600"> (pick any)</span>}
+        <span className="font-normal text-gray-600"> (pick any)</span>
       </legend>
       <div className="flex flex-wrap gap-2.5">
         {options.map((option) => {
@@ -282,7 +282,7 @@ function Choices({ legend, options, value, onChange, single }) {
                 on ? "border-dark bg-dark text-white" : "border-gray-300 bg-white text-dark hover:border-dark"
               }`}
             >
-              <input type={single ? "radio" : "checkbox"} name={legend} checked={on} onChange={() => toggle(option)} className="sr-only" />
+              <input type="checkbox" name={legend} checked={on} onChange={() => toggle(option)} className="sr-only" />
               {option}
             </label>
           );

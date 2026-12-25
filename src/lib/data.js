@@ -44,8 +44,6 @@ export const feedbackData = {
   attended: ["LIMITLESS Forum (March)", "Monthly webinars", "Book and video review", "WhatsApp community"],
   impactAreas: ["My faith", "My career", "My business", "Leadership", "Confidence", "Purpose and clarity", "Prayer life", "New relationships"],
   favouriteParts: ["The teachings", "Guest speakers", "Prayer", "Networking", "Book and video review", "WhatsApp conversations", "Questions and answers", "The people"],
-  // The first option is the default.
-  shareOptions: ["No, keep it private", "Yes, without my name", "Yes, with my name"],
 };
 
 // Shared by the /join and /webinar forms so the options stay in sync.
