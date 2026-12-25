@@ -143,7 +143,7 @@ export default function TableView({ table, rows }) {
                   )}
                   {bodyColumns.map((c) => (
                     <th key={c} className="sticky top-0 z-20 bg-[#173574] text-white font-semibold text-left px-3 md:px-4 py-3 whitespace-nowrap capitalize">
-                      {c === "created_at" ? "Signed up" : c.replace(/_/g, " ")}
+                      {c === "created_at" ? "Submitted" : c.replace(/_/g, " ")}
                     </th>
                   ))}
                 </tr>

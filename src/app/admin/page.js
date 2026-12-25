@@ -62,7 +62,7 @@ export default async function AdminPage({ searchParams }) {
           </form>
         </header>
 
-        <nav className="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-3 mb-6 md:mb-8">
+        <nav className="grid grid-cols-2 md:grid-cols-5 gap-2.5 md:gap-3 mb-6 md:mb-8">
           {ADMIN_TABLES.map((t, i) => {
             const isActive = t.name === active.name;
             return (

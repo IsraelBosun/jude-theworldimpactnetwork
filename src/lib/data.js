@@ -37,6 +37,17 @@ export const webinarData = {
   },
 };
 
+// Options for the end-of-year /feedback form.
+export const feedbackData = {
+  table: "feedback_2026",
+  ratings: ["Needs work", "Okay", "Good", "Really good", "Life changing"],
+  attended: ["LIMITLESS Forum (March)", "Monthly webinars", "Daily devotion", "WhatsApp community"],
+  impactAreas: ["My faith", "My career", "My business", "Leadership", "Confidence", "Purpose and clarity", "Prayer life", "New relationships"],
+  favouriteParts: ["The teachings", "Guest speakers", "Prayer", "Networking", "Daily devotion", "WhatsApp conversations", "Questions and answers", "The people"],
+  // The first option is the default.
+  shareOptions: ["No, keep it private", "Yes, without my name", "Yes, with my name"],
+};
+
 // Shared by the /join and /webinar forms so the options stay in sync.
 export const referralOptions = [
   "From a Friend",

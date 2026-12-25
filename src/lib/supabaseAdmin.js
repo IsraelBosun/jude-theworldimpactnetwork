@@ -15,6 +15,7 @@ export const supabaseAdmin =
 // Tables shown on /admin, in tab order. Add new tables here.
 export const ADMIN_TABLES = [
   { name: "october_2026", label: "Members (Join)" },
+  { name: "feedback_2026", label: "Feedback 2026" },
   { name: "devotion_registrations", label: "Devotion" },
   { name: "october_webinar_registrations", label: "Webinar: October" },
   { name: "september_webinar_registrations", label: "Webinar: September" },
